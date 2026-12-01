@@ -296,14 +296,15 @@ async function run(browserType, label, contextOpts, insets, shots) {
     const rows = [...document.querySelectorAll('#newsList .newsrow')];
     const batch = (document.querySelector('#newsList .newsbatch')?.innerText || '').toLowerCase();
     const text = rows.map(r => r.innerText || '');
-    const ids = ['ST37-001', 'ST37-006', 'ST37-007', 'ST37-015', 'ST38-001', 'ST38-004', 'ST38-008', 'ST38-015'];
+    const ids = ['EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017'];
     return {
       first: text[0] || '',
       batch,
       ids: ids.filter(id => text.some(t => t.includes(id))),
+      prior: text.some(t => t.includes('ST37-001')),
     };
   });
-  check(newsHas.ids.length === 8 && newsHas.first.includes('ST37-001') && newsHas.first.includes('Monkey.D.Luffy') && newsHas.batch.includes('st-37') && newsHas.batch.includes('st-38') && newsHas.batch.includes('unofficial'), `${label} news lists ST37 and ST38`, newsHas);
+  check(newsHas.ids.length === 10 && newsHas.first.includes('EB06-001') && newsHas.first.includes('Monkey.D.Luffy') && /red/i.test(newsHas.first) && /black/i.test(newsHas.first) && newsHas.batch.includes('eb06-001') && newsHas.batch.includes('red/black') && newsHas.batch.includes('leader') && newsHas.batch.includes('unofficial') && newsHas.prior, `${label} news lists the 2026-12-01 cards`, newsHas);
   if (shots.news) await page.screenshot({ path: path.join(out, shots.news) });
 
   await page.click('#newsClose');
@@ -345,7 +346,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
   await page.click('#newsClose');
 
   // Long effect text, long names, and leaders, opened the same way a News row opens a card.
-  for (const id of ['ST37-001', 'ST37-006', 'ST37-007', 'ST37-015', 'ST38-001', 'ST38-004', 'ST38-008', 'ST38-015', 'OP18-006', 'OP18-118', 'OP18-117', 'OP18-079']) {
+  for (const id of ['EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017', 'ST37-001', 'ST37-006', 'ST37-007', 'ST37-015', 'ST38-001', 'ST38-004', 'ST38-008', 'ST38-015', 'OP18-006', 'OP18-118', 'OP18-117', 'OP18-079']) {
     const opened = await page.evaluate((cardId) => {
       const c = byId.get(cardId);
       if (!c) return null;
@@ -394,6 +395,36 @@ async function run(browserType, label, contextOpts, insets, shots) {
       };
     });
     check(detail.boxIn && !detail.doc && !detail.info && !detail.textWide && !detail.nameWide && !detail.tagWide && detail.imgH > 400 && detail.imgShown > 80, `${label} ${id} fits`, detail);
+    if (id === 'EB06-001') {
+      check(detail.name === 'Monkey.D.Luffy' && detail.text.includes('[Activate: Main]') && detail.text.includes('{East Blue}') && detail.text.includes("{Straw Hat Crew}") && detail.text.includes("opponent's Leader") && detail.types.includes('East Blue') && detail.types.includes('Straw Hat Crew') && detail.tags.includes('Leader') && detail.tags.includes('Red Black') && detail.tags.includes('Life 4') && detail.tags.includes('Power 5000') && detail.tags.includes('Strike') && detail.tags.includes('L') && !detail.tags.some(t => t.startsWith('Cost')) && !detail.tags.some(t => t.startsWith('Counter')) && detail.tags.some(t => t.includes('Unofficial English translation')) && detail.imgSrc.includes('eb06/EB06-001.webp'), `${label} EB06-001 text`, detail);
+    }
+    if (id === 'EB06-007') {
+      check(detail.name === 'Yasopp' && detail.text.includes('[On Play]') && detail.text.includes('{Red-Haired Pirates}') && detail.text.includes('bottom of your deck') && detail.tags.includes('Character') && detail.tags.includes('Red') && detail.tags.includes('Cost 3') && detail.tags.includes('Power 4000') && detail.tags.includes('Counter +1000') && detail.tags.includes('Ranged') && detail.tags.includes('C') && detail.types.includes('East Blue') && detail.imgSrc.includes('eb06/EB06-007.webp'), `${label} EB06-007 text`, detail);
+    }
+    if (id === 'EB06-017') {
+      check(detail.name === 'Makino' && detail.text.includes('cost of 3 or less') && detail.tags.includes('Character') && detail.tags.includes('Green') && detail.tags.includes('Cost 1') && detail.tags.includes('Power 0') && detail.tags.includes('Counter +2000') && detail.tags.includes('Wisdom') && detail.types.includes('Windmill Village') && detail.imgSrc.includes('eb06/EB06-017.webp'), `${label} EB06-017 text`, detail);
+    }
+    if (id === 'ST37-005') {
+      check(detail.name === 'Nami' && detail.text.includes('[Activate: Main]') && detail.text.includes('−2000 power') && detail.tags.includes('Character') && detail.tags.includes('Red') && detail.tags.includes('Cost 1') && detail.tags.includes('Power 1000') && detail.tags.includes('Counter +2000') && detail.tags.includes('Wisdom') && detail.imgSrc.includes('st37/ST37-005.webp'), `${label} ST37-005 text`, detail);
+    }
+    if (id === 'ST37-013') {
+      check(detail.name === 'Nefeltari Vivi & Karoo' && detail.text.includes('[On K.O.]') && detail.text.includes('[Activate: Main] [Once Per Turn]') && detail.text.includes('5 or more cards') && detail.types.includes('Animal') && detail.types.includes('Alabasta') && detail.tags.includes('Character') && detail.tags.includes('Blue') && detail.tags.includes('Cost 3') && detail.tags.includes('Power 0') && detail.tags.includes('Counter +1000') && detail.tags.includes('Slash/Strike') && detail.tags.includes('SR') && detail.imgSrc.includes('st37/ST37-013.webp'), `${label} ST37-013 text`, detail);
+    }
+    if (id === 'ST37-016') {
+      check(detail.name === "You Don't Understand Anything...!!!" && detail.text.includes('[Main]') && detail.text.includes('base power of 3000 or less') && detail.text.includes('[Counter] Your Leader gains +3000 power') && detail.tags.includes('Event') && detail.tags.includes('Red') && detail.tags.includes('Cost 1') && detail.tags.includes('C') && !detail.tags.some(t => t.startsWith('Power')) && detail.types.includes('Alabasta') && detail.imgSrc.includes('st37/ST37-016.webp'), `${label} ST37-016 text`, detail);
+    }
+    if (id === 'ST38-003') {
+      check(detail.name === 'Miss All Sunday' && detail.text.includes('[On Play]') && detail.text.includes('[On K.O.]') && detail.text.includes('other than [Miss All Sunday]') && detail.text.includes('−2000 power') && detail.types === 'Types: Baroque Works' && detail.tags.includes('Character') && detail.tags.includes('Blue') && detail.tags.includes('Cost 5') && detail.tags.includes('Power 6000') && detail.tags.includes('Strike') && detail.tags.includes('SR') && !detail.tags.some(t => t.startsWith('Counter')) && detail.imgSrc.includes('st38/ST38-003.webp'), `${label} ST38-003 text`, detail);
+    }
+    if (id === 'ST38-010') {
+      check(detail.name === 'Mr.2 Bon Kurei (Bentham)' && detail.text.includes('[On K.O.]') && detail.text.includes('"Baroque Works"') && detail.types === 'Types: Baroque Works' && detail.tags.includes('Character') && detail.tags.includes('Black') && detail.tags.includes('Cost 4') && detail.tags.includes('Power 2000') && detail.tags.includes('Counter +2000') && detail.tags.includes('Strike') && detail.imgSrc.includes('st38/ST38-010.webp'), `${label} ST38-010 text`, detail);
+    }
+    if (id === 'ST38-011') {
+      check(detail.name === 'Mr.3 (Galdino)' && detail.text.includes('[On Play] Draw 1 card') && detail.text.includes('cost of 2 or less') && detail.tags.includes('Character') && detail.tags.includes('Black') && detail.tags.includes('Cost 3') && detail.tags.includes('Power 2000') && detail.tags.includes('Counter +2000') && detail.tags.includes('Special') && detail.imgSrc.includes('st38/ST38-011.webp'), `${label} ST38-011 text`, detail);
+    }
+    if (id === 'ST38-017') {
+      check(detail.name === "I've Won. The Poison Will Soon Course Through Your Body" && detail.text.includes('[Main]') && detail.text.includes('[Trigger] Activate this card\'s [Main] effect.') && detail.tags.includes('Event') && detail.tags.includes('Black') && detail.tags.includes('Cost 5') && !detail.tags.some(t => t.startsWith('Power')) && detail.types.includes('The Seven Warlords of the Sea') && detail.types.includes('Baroque Works') && detail.imgSrc.includes('st38/ST38-017.webp'), `${label} ST38-017 text`, detail);
+    }
     if (id === 'ST37-001') {
       check(detail.name === 'Monkey.D.Luffy' && detail.text.includes('you may only include {Alabasta} type cards') && detail.text.includes('[When Attacking] Draw 2 cards') && detail.text.includes('7 cards in your hand') && detail.types.includes('Alabasta') && detail.types.includes('Straw Hat Crew') && detail.tags.includes('Leader') && detail.tags.includes('Red Blue') && detail.tags.includes('Life 3') && detail.tags.includes('Power 5000') && detail.tags.includes('Strike') && detail.tags.includes('L') && !detail.tags.some(t => t.startsWith('Cost')) && !detail.tags.some(t => t.startsWith('Counter')) && detail.tags.some(t => t.includes('Unofficial English translation')) && detail.imgSrc.includes('st37/ST37-001.webp'), `${label} ST37-001 text`, detail);
     }
@@ -477,6 +508,89 @@ async function run(browserType, label, contextOpts, insets, shots) {
   await page.evaluate((raw) => localStorage.setItem('optcg_decks_v2', raw), deckBefore);
   await page.click('.modalclose');
   await page.fill('#search', '');
+
+  for (const id of ['EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017']) {
+    await page.fill('#search', id);
+    await page.waitForFunction((cardId) => {
+      const el = document.querySelector('#grid .card');
+      return el && el.dataset.id === cardId && el.querySelector('.add-bar button');
+    }, id);
+    const geom = await page.evaluate(() => {
+      const el = document.querySelector('#grid .card');
+      const art = el.querySelector('.card-art').getBoundingClientRect();
+      const bar = el.querySelector('.add-bar').getBoundingClientRect();
+      const name = el.querySelector('.cf-name').getBoundingClientRect();
+      const overlaps = (a, b) => a.height > 1 && b.height > 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left + 1 && a.left < b.right - 1;
+      const buttons = [...el.querySelectorAll('.add-bar button')].map(b => {
+        const r = b.getBoundingClientRect();
+        return { w: Math.round(r.width), h: Math.round(r.height), text: (b.textContent || '').trim() };
+      });
+      return {
+        id: el.dataset.id,
+        name: el.querySelector('.cf-name').textContent,
+        artW: Math.round(art.width),
+        nameCovered: overlaps(name, bar),
+        artCovered: overlaps(art, bar),
+        buttons,
+      };
+    });
+    const leader = id === 'EB06-001';
+    check(geom.id === id && !geom.nameCovered && !geom.artCovered && geom.buttons.length === (leader ? 1 : 2) && geom.buttons.every(b => b.h >= 34 && b.w >= 40), `${label} ${id} controls sit under the name`, geom);
+    if (leader) check(geom.buttons[0].text.includes('Leader') && geom.buttons[0].w >= geom.artW * 0.7, `${label} leader control stays tappable`, geom);
+  }
+
+  const longDeck = await page.evaluate(() => localStorage.getItem('optcg_decks_v2'));
+  try {
+    await page.fill('#search', 'ST38-017');
+    await page.waitForFunction(() => document.querySelector('#grid .card[data-id="ST38-017"] .b-add'));
+    await page.click('#grid .card[data-id="ST38-017"] .b-add');
+    await page.fill('#search', 'ST37-016');
+    await page.waitForFunction(() => document.querySelector('#grid .card[data-id="ST37-016"] .b-add'));
+    await page.click('#grid .card[data-id="ST37-016"] .b-add');
+    await page.waitForFunction(() => {
+      const store = JSON.parse(localStorage.getItem('optcg_decks_v2'));
+      const cards = store.decks[store.cur].cards;
+      return cards['ST38-017'] === 1 && cards['ST37-016'] === 1;
+    });
+    await page.click('#btnDeckPanel');
+    await page.waitForFunction(() => {
+      const panel = document.getElementById('deckpanel');
+      const r = panel.getBoundingClientRect();
+      return panel.classList.contains('open') && r.left < innerWidth - 20 && r.right <= innerWidth + 1;
+    });
+    await page.locator('#decklist .dname', { hasText: 'Poison' }).scrollIntoViewIfNeeded();
+    const rows = await page.evaluate(() => {
+      const overlaps = (a, b) => a.height > 1 && b.height > 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1 && a.right > b.left + 1 && a.left < b.right - 1;
+      return [...document.querySelectorAll('#decklist .drow')].map(row => {
+        const name = row.querySelector('.dname').getBoundingClientRect();
+        const buttons = [...row.querySelectorAll('button')].map(b => b.getBoundingClientRect());
+        return {
+          name: row.querySelector('.dname').textContent,
+          covered: buttons.some(b => overlaps(name, b)),
+          wide: row.scrollWidth > row.clientWidth + 2,
+        };
+      });
+    });
+    check(rows.some(r => r.name.includes('Poison')) && rows.some(r => r.name.includes("Don't Understand")) && rows.every(r => !r.covered && !r.wide), `${label} deck names clear of +/-`, rows);
+    if (shots.deckNew) await page.screenshot({ path: path.join(out, shots.deckNew) });
+  } finally {
+    await page.evaluate((raw) => {
+      closePanels();
+      if (raw) {
+        localStorage.setItem('optcg_decks_v2', raw);
+        const savedStore = JSON.parse(raw);
+        const d = savedStore.decks[savedStore.cur];
+        deck.leader = d.leader ?? null;
+        deck.cards = d.cards || {};
+        deck.name = d.name;
+        deck.notes = d.notes || '';
+        deck.matches = d.matches || [];
+        deck.updated = d.updated;
+      }
+      renderDeck();
+    }, longDeck);
+    await page.fill('#search', '');
+  }
 
   await page.evaluate(() => {
     const row = [...document.querySelectorAll('#decklist .drow')].find(r => r.querySelector('.dname')?.textContent.includes('Chopper'));
@@ -860,6 +974,12 @@ await run(webkit, 'webkit-iphone16', iphone(393, 852, 3), island, {
   'OP18-118': 'webkit-iphone16-op18-118.png',
   'OP18-117': 'webkit-iphone16-op18-117.png',
   'OP18-079': 'webkit-iphone16-op18-079.png',
+  'EB06-001': 'webkit-iphone16-eb06-001.png',
+  'EB06-017': 'webkit-iphone16-eb06-017.png',
+  'ST37-013': 'webkit-iphone16-st37-013.png',
+  'ST37-016': 'webkit-iphone16-st37-016.png',
+  'ST38-017': 'webkit-iphone16-st38-017.png',
+  deckNew: 'webkit-iphone16-deck-new.png',
 });
 await run(webkit, 'webkit-iphone15', { ...devices['iPhone 15'] }, island, {});
 await run(webkit, 'webkit-se', iphone(375, 667, 2), { top: 20, bottom: 0, left: 0, right: 0 }, {});
@@ -880,6 +1000,10 @@ await run(chromium, 'chromium-360', android(360, 740), null, {
   'OP18-118': 'chromium-360-op18-118.png',
   'OP18-117': 'chromium-360-op18-117.png',
   'OP18-079': 'chromium-360-op18-079.png',
+  'EB06-001': 'chromium-360-eb06-001.png',
+  'ST37-016': 'chromium-360-st37-016.png',
+  'ST38-017': 'chromium-360-st38-017.png',
+  deckNew: 'chromium-360-deck-new.png',
 });
 await run(chromium, 'chromium-390', android(390, 844), null, {
   main: 'chromium-390-main.png',
@@ -892,6 +1016,10 @@ await run(chromium, 'chromium-390', android(390, 844), null, {
   'OP18-006': 'chromium-390-op18-006.png',
   'OP18-118': 'chromium-390-op18-118.png',
   'OP18-117': 'chromium-390-op18-117.png',
+  'EB06-001': 'chromium-390-eb06-001.png',
+  'ST37-013': 'chromium-390-st37-013.png',
+  'ST38-010': 'chromium-390-st38-010.png',
+  deckNew: 'chromium-390-deck-new.png',
 });
 await run(chromium, 'chromium-412', android(412, 915), null, {
   news: 'chromium-412-news.png',
@@ -906,6 +1034,10 @@ await run(chromium, 'chromium-412', android(412, 915), null, {
   'OP18-118': 'chromium-412-op18-118.png',
   'OP18-117': 'chromium-412-op18-117.png',
   'OP18-079': 'chromium-412-op18-079.png',
+  'EB06-001': 'chromium-412-eb06-001.png',
+  'EB06-007': 'chromium-412-eb06-007.png',
+  'ST38-017': 'chromium-412-st38-017.png',
+  deckNew: 'chromium-412-deck-new.png',
 });
 
 async function desktopTiles() {
