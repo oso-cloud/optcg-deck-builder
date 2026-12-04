@@ -1,4 +1,4 @@
-// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01)
+// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01; EB06 promo crops, 2026-12-04)
 window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
  {
   "id": "OP17-001",
@@ -5434,6 +5434,60 @@ window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
   "counter": null,
   "attr": "",
   "img": "st38/ST38-017.webp",
+  "unofficial": true
+ },
+ {
+  "id": "EB06-024",
+  "name": "Buggy",
+  "text": "When this Character deals damage to your opponent by attacking, you may trash 3 cards from the top of your or your opponent's deck.\n[On K.O.] You may trash 4 cards from the top of your or your opponent's deck.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "C",
+  "color": "Blue",
+  "type": "Character",
+  "life": null,
+  "cost": 3,
+  "power": 5000,
+  "subs": "East Blue Buggy Pirates",
+  "counter": null,
+  "attr": "Slash",
+  "img": "eb06/EB06-024.webp",
+  "unofficial": true
+ },
+ {
+  "id": "EB06-033",
+  "name": "Kaya & Merry",
+  "text": "[On Play] Look at 5 cards from the top of your deck; reveal up to 1 Stage card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "C",
+  "color": "Purple",
+  "type": "Character",
+  "life": null,
+  "cost": 1,
+  "power": 0,
+  "subs": "East Blue",
+  "counter": 1000,
+  "attr": "Wisdom",
+  "img": "eb06/EB06-033.webp",
+  "unofficial": true
+ },
+ {
+  "id": "EB06-042",
+  "name": "Usopp Pirates",
+  "text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[Activate: Main] You may trash this Character: Play up to 1 [Usopp] with a power of 1000 from your trash.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "C",
+  "color": "Black",
+  "type": "Character",
+  "life": null,
+  "cost": 3,
+  "power": 0,
+  "subs": "East Blue Usopp Pirates",
+  "counter": 1000,
+  "attr": "Wisdom",
+  "img": "eb06/EB06-042.webp",
   "unofficial": true
  }
 ]);

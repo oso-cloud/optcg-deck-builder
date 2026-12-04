@@ -171,5 +171,10 @@ window.CARD_NEWS = [
     id: "2026-12-01-eb06-st",
     title: "EB06-001 Monkey.D.Luffy, new Red/Black leader (unofficial English)",
     ids: ["EB06-001", "EB06-007", "EB06-017", "ST37-005", "ST37-013", "ST37-016", "ST38-003", "ST38-010", "ST38-011", "ST38-017"]
+  },
+  {
+    id: "2026-12-04-eb06",
+    title: "EB06-024 Buggy, EB06-033 Kaya & Merry, EB06-042 Usopp Pirates (unofficial English)",
+    ids: ["EB06-024", "EB06-033", "EB06-042"]
   }
 ];
