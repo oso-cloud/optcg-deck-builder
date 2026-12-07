@@ -176,5 +176,10 @@ window.CARD_NEWS = [
     id: "2026-12-04-eb06",
     title: "EB06-024 Buggy, EB06-033 Kaya & Merry, EB06-042 Usopp Pirates (unofficial English)",
     ids: ["EB06-024", "EB06-033", "EB06-042"]
+  },
+  {
+    id: "2026-12-07-reveals",
+    title: "EB06-003 Shanks, EB06-016 Kuro, EB06-052 Ushiano, ST37-012 Chaka & Pell, ST38-005 Miss Doublefinger (unofficial English)",
+    ids: ["EB06-003", "EB06-016", "EB06-052", "ST37-012", "ST38-005"]
   }
 ];
