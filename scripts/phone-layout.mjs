@@ -296,20 +296,21 @@ async function run(browserType, label, contextOpts, insets, shots) {
     const rows = [...document.querySelectorAll('#newsList .newsrow')];
     const batch = (document.querySelector('#newsList .newsbatch')?.innerText || '').toLowerCase();
     const text = rows.map(r => r.innerText || '');
-    const ids = ['EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005'];
-    const priorIds = ['EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017'];
+    const ids = ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058'];
+    const priorIds = ['EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017'];
     return {
       first: text[0] || '',
       second: text[1] || '',
       third: text[2] || '',
       fourth: text[3] || '',
       fifth: text[4] || '',
+      sixth: text[5] || '',
       batch,
       ids: ids.filter(id => text.some(t => t.includes(id))),
       prior: priorIds.filter(id => text.some(t => t.includes(id))),
     };
   });
-  check(newsHas.ids.length === 5 && newsHas.prior.length === 13 && newsHas.first.includes('EB06-003') && newsHas.first.includes('Shanks') && /red/i.test(newsHas.first) && newsHas.second.includes('EB06-016') && newsHas.second.includes('Kuro') && /green/i.test(newsHas.second) && newsHas.third.includes('EB06-052') && newsHas.third.includes('Ushiano') && /yellow/i.test(newsHas.third) && newsHas.fourth.includes('ST37-012') && newsHas.fourth.includes('Chaka & Pell') && /blue/i.test(newsHas.fourth) && newsHas.fifth.includes('ST38-005') && newsHas.fifth.includes('Miss Doublefinger') && /blue/i.test(newsHas.fifth) && newsHas.batch.includes('eb06-003') && newsHas.batch.includes('shanks') && newsHas.batch.includes('kuro') && newsHas.batch.includes('ushiano') && newsHas.batch.includes('unofficial'), `${label} news lists the 2026-12-07 cards`, newsHas);
+  check(newsHas.ids.length === 6 && newsHas.prior.length === 18 && newsHas.first.includes('EB06-009') && newsHas.first.includes('Roronoa Zoro') && /red/i.test(newsHas.first) && newsHas.second.includes('EB06-022') && newsHas.second.includes('Arlong') && /blue/i.test(newsHas.second) && newsHas.third.includes('EB06-037') && newsHas.third.includes('Smoker') && /purple/i.test(newsHas.third) && newsHas.fourth.includes('EB06-045') && newsHas.fourth.includes('Nami') && /black/i.test(newsHas.fourth) && newsHas.fifth.includes('EB06-055') && newsHas.fifth.includes('Dracule Mihawk') && /yellow/i.test(newsHas.fifth) && newsHas.sixth.includes('EB06-058') && newsHas.sixth.includes('Monkey.D.Dragon') && /yellow/i.test(newsHas.sixth) && newsHas.batch.includes('eb06-058') && newsHas.batch.includes('dragon') && newsHas.batch.includes('nami') && newsHas.batch.includes('zoro') && newsHas.batch.includes('unofficial'), `${label} news lists the 2026-12-10 cards`, newsHas);
   if (shots.news) await page.screenshot({ path: path.join(out, shots.news) });
 
   await page.click('#newsClose');
@@ -351,7 +352,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
   await page.click('#newsClose');
 
   // Long effect text, long names, and leaders, opened the same way a News row opens a card.
-  for (const id of ['EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017', 'ST37-001', 'ST37-006', 'ST37-007', 'ST37-015', 'ST38-001', 'ST38-004', 'ST38-008', 'ST38-015', 'OP18-006', 'OP18-118', 'OP18-117', 'OP18-079']) {
+  for (const id of ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017', 'ST37-001', 'ST37-006', 'ST37-007', 'ST37-015', 'ST38-001', 'ST38-004', 'ST38-008', 'ST38-015', 'OP18-006', 'OP18-118', 'OP18-117', 'OP18-079']) {
     const opened = await page.evaluate((cardId) => {
       const c = byId.get(cardId);
       if (!c) return null;
@@ -408,6 +409,25 @@ async function run(browserType, label, contextOpts, insets, shots) {
     }
     if (id === 'EB06-017') {
       check(detail.name === 'Makino' && detail.text.includes('cost of 3 or less') && detail.tags.includes('Character') && detail.tags.includes('Green') && detail.tags.includes('Cost 1') && detail.tags.includes('Power 0') && detail.tags.includes('Counter +2000') && detail.tags.includes('Wisdom') && detail.types.includes('Windmill Village') && detail.imgSrc.includes('eb06/EB06-017.webp'), `${label} EB06-017 text`, detail);
+    }
+    if (id === 'EB06-009') {
+      check(detail.name === 'Roronoa Zoro' && detail.text.includes('[Once Per Turn]') && detail.text.includes('removed from the field') && detail.text.includes('[On Play]') && detail.text.includes('2000 power or less') && detail.text.includes('{Straw Hat Crew}') && detail.text.includes('draw 4 cards') && detail.types.includes('East Blue') && detail.types.includes('Straw Hat Crew') && detail.tags.includes('Character') && detail.tags.includes('Red') && detail.tags.includes('Cost 2') && detail.tags.includes('Power 1000') && detail.tags.includes('Counter +1000') && detail.tags.includes('Slash') && detail.tags.includes('SR') && detail.tags.some(t => t.includes('Unofficial English translation')) && detail.imgSrc.includes('eb06/EB06-009.webp'), `${label} EB06-009 text`, detail);
+    }
+    if (id === 'EB06-022') {
+      check(detail.name === 'Arlong' && detail.text.includes('{Fish-Man}') && detail.text.includes('gains [Rush]') && detail.text.includes('[On Play]') && detail.text.includes('Draw 3 cards') && detail.text.includes('cost of 1') && detail.types.includes('Fish-Man') && detail.types.includes('East Blue') && detail.types.includes('Arlong Pirates') && detail.tags.includes('Character') && detail.tags.includes('Blue') && detail.tags.includes('Cost 7') && detail.tags.includes('Power 8000') && detail.tags.includes('Slash') && detail.tags.includes('SR') && !detail.tags.some(t => t.startsWith('Counter')) && detail.tags.some(t => t.includes('Unofficial English translation')) && detail.imgSrc.includes('eb06/EB06-022.webp'), `${label} EB06-022 text`, detail);
+    }
+    if (id === 'EB06-037') {
+      check(detail.name === 'Smoker' && detail.text.includes('[Once Per Turn]') && detail.text.includes("K.O.'d") && detail.text.includes('DON!! −1') && detail.text.includes('[On Play]') && detail.text.includes('{Navy}') && detail.text.includes('Draw 2 cards') && detail.text.includes('set it as active') && detail.types.includes('East Blue') && detail.types.includes('Navy') && detail.tags.includes('Character') && detail.tags.includes('Purple') && detail.tags.includes('Cost 4') && detail.tags.includes('Power 5000') && detail.tags.includes('Counter +1000') && detail.tags.includes('Special') && detail.tags.includes('SR') && detail.tags.some(t => t.includes('Unofficial English translation')) && detail.imgSrc.includes('eb06/EB06-037.webp'), `${label} EB06-037 text`, detail);
+    }
+    if (id === 'EB06-045') {
+      check(detail.name === 'Nami' && detail.text.includes('[On Play]') && detail.text.includes('{Straw Hat Crew}') && detail.text.includes('choose one:') && detail.text.includes('other than [Nami]') && detail.text.includes('cost of 4 or less') && detail.types.includes('East Blue') && detail.types.includes('Straw Hat Crew') && detail.tags.includes('Character') && detail.tags.includes('Black') && detail.tags.includes('Cost 5') && detail.tags.includes('Power 1000') && detail.tags.includes('Counter +1000') && detail.tags.includes('Wisdom') && detail.tags.includes('SR') && detail.tags.some(t => t.includes('Unofficial English translation')) && detail.imgSrc.includes('eb06/EB06-045.webp'), `${label} EB06-045 text`, detail);
+    }
+    if (id === 'EB06-055') {
+      check(detail.name === 'Dracule Mihawk' && detail.text.includes('[On Play]') && detail.text.includes('3 cards with a [Trigger]') && detail.text.includes('Draw 3 cards') && detail.text.includes('[Trigger]') && detail.text.includes('Slash attribute') && detail.text.includes('cost of 5 or less') && detail.types.includes('East Blue') && detail.types.includes('The Seven Warlords of the Sea') && detail.tags.includes('Character') && detail.tags.includes('Yellow') && detail.tags.includes('Cost 7') && detail.tags.includes('Power 8000') && detail.tags.includes('Slash') && detail.tags.includes('SR') && !detail.tags.some(t => t.startsWith('Counter')) && detail.tags.some(t => t.includes('Unofficial English translation')) && detail.imgSrc.includes('eb06/EB06-055.webp'), `${label} EB06-055 text`, detail);
+    }
+    if (id === 'EB06-058') {
+      const knownRarity = ['L', 'C', 'UC', 'R', 'SR', 'SEC', 'P', 'SP'];
+      check(detail.name === 'Monkey.D.Dragon' && detail.text.includes('[Rush: Character]') && detail.text.includes('[On Play]') && detail.text.includes('[Monkey.D.Luffy]') && detail.text.includes('{Revolutionary Army}') && detail.text.includes('3 rested DON!!') && detail.text.includes("opponent's Life cards") && detail.types.includes('East Blue') && detail.types.includes('Revolutionary Army') && detail.tags.includes('Character') && detail.tags.includes('Yellow') && detail.tags.includes('Cost 9') && detail.tags.includes('Power 11000') && detail.tags.includes('Special') && !detail.tags.some(t => t.startsWith('Counter')) && !detail.tags.some(t => knownRarity.includes(t)) && detail.tags.some(t => t.includes('Unofficial English translation')) && detail.imgSrc.includes('eb06/EB06-058.webp'), `${label} EB06-058 text`, detail);
     }
     if (id === 'EB06-003') {
       check(detail.name === 'Shanks' && detail.text.includes('[On Play]') && detail.text.includes('{Red-Haired Pirates}') && detail.text.includes('7000 power') && detail.text.includes('[On Your Opponent\'s Attack]') && detail.text.includes('base power becomes 7000') && detail.types.includes('East Blue') && detail.types.includes('Red-Haired Pirates') && detail.tags.includes('Character') && detail.tags.includes('Red') && detail.tags.includes('Cost 7') && detail.tags.includes('Power 8000') && detail.tags.includes('Slash') && detail.tags.includes('SR') && !detail.tags.some(t => t.startsWith('Counter')) && detail.tags.some(t => t.includes('Unofficial English translation')) && detail.imgSrc.includes('eb06/EB06-003.webp'), `${label} EB06-003 text`, detail);
@@ -538,7 +558,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
   await page.click('.modalclose');
   await page.fill('#search', '');
 
-  for (const id of ['EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017']) {
+  for (const id of ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017']) {
     await page.fill('#search', id);
     await page.waitForFunction((cardId) => {
       const el = document.querySelector('#grid .card');
@@ -564,7 +584,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
       };
     });
     const leader = id === 'EB06-001';
-    const names = { 'EB06-003': 'Shanks', 'EB06-016': 'Kuro', 'EB06-052': 'Ushiano', 'ST37-012': 'Chaka & Pell', 'ST38-005': 'Miss Doublefinger (Zala)', 'EB06-024': 'Buggy', 'EB06-033': 'Kaya & Merry', 'EB06-042': 'Usopp Pirates' };
+    const names = { 'EB06-009': 'Roronoa Zoro', 'EB06-022': 'Arlong', 'EB06-037': 'Smoker', 'EB06-045': 'Nami', 'EB06-055': 'Dracule Mihawk', 'EB06-058': 'Monkey.D.Dragon', 'EB06-003': 'Shanks', 'EB06-016': 'Kuro', 'EB06-052': 'Ushiano', 'ST37-012': 'Chaka & Pell', 'ST38-005': 'Miss Doublefinger (Zala)', 'EB06-024': 'Buggy', 'EB06-033': 'Kaya & Merry', 'EB06-042': 'Usopp Pirates' };
     check(geom.id === id && !geom.nameCovered && !geom.artCovered && geom.buttons.length === (leader ? 1 : 2) && geom.buttons.every(b => b.h >= 34 && b.w >= 40) && (!names[id] || geom.name === names[id]), `${label} ${id} controls sit under the name`, geom);
     if (leader) check(geom.buttons[0].text.includes('Leader') && geom.buttons[0].w >= geom.artW * 0.7, `${label} leader control stays tappable`, geom);
   }
@@ -1026,6 +1046,12 @@ await run(webkit, 'webkit-iphone16', iphone(393, 852, 3), island, {
   'OP18-118': 'webkit-iphone16-op18-118.png',
   'OP18-117': 'webkit-iphone16-op18-117.png',
   'OP18-079': 'webkit-iphone16-op18-079.png',
+  'EB06-009': 'webkit-iphone16-eb06-009.png',
+  'EB06-022': 'webkit-iphone16-eb06-022.png',
+  'EB06-037': 'webkit-iphone16-eb06-037.png',
+  'EB06-045': 'webkit-iphone16-eb06-045.png',
+  'EB06-055': 'webkit-iphone16-eb06-055.png',
+  'EB06-058': 'webkit-iphone16-eb06-058.png',
   'EB06-001': 'webkit-iphone16-eb06-001.png',
   'EB06-003': 'webkit-iphone16-eb06-003.png',
   'EB06-016': 'webkit-iphone16-eb06-016.png',
@@ -1060,6 +1086,10 @@ await run(chromium, 'chromium-360', android(360, 740), null, {
   'OP18-118': 'chromium-360-op18-118.png',
   'OP18-117': 'chromium-360-op18-117.png',
   'OP18-079': 'chromium-360-op18-079.png',
+  'EB06-009': 'chromium-360-eb06-009.png',
+  'EB06-022': 'chromium-360-eb06-022.png',
+  'EB06-037': 'chromium-360-eb06-037.png',
+  'EB06-058': 'chromium-360-eb06-058.png',
   'EB06-001': 'chromium-360-eb06-001.png',
   'EB06-003': 'chromium-360-eb06-003.png',
   'EB06-016': 'chromium-360-eb06-016.png',
@@ -1084,6 +1114,9 @@ await run(chromium, 'chromium-390', android(390, 844), null, {
   'OP18-006': 'chromium-390-op18-006.png',
   'OP18-118': 'chromium-390-op18-118.png',
   'OP18-117': 'chromium-390-op18-117.png',
+  'EB06-045': 'chromium-390-eb06-045.png',
+  'EB06-055': 'chromium-390-eb06-055.png',
+  'EB06-058': 'chromium-390-eb06-058.png',
   'EB06-001': 'chromium-390-eb06-001.png',
   'EB06-003': 'chromium-390-eb06-003.png',
   'EB06-016': 'chromium-390-eb06-016.png',
@@ -1110,6 +1143,10 @@ await run(chromium, 'chromium-412', android(412, 915), null, {
   'OP18-118': 'chromium-412-op18-118.png',
   'OP18-117': 'chromium-412-op18-117.png',
   'OP18-079': 'chromium-412-op18-079.png',
+  'EB06-009': 'chromium-412-eb06-009.png',
+  'EB06-045': 'chromium-412-eb06-045.png',
+  'EB06-055': 'chromium-412-eb06-055.png',
+  'EB06-058': 'chromium-412-eb06-058.png',
   'EB06-001': 'chromium-412-eb06-001.png',
   'EB06-003': 'chromium-412-eb06-003.png',
   'EB06-007': 'chromium-412-eb06-007.png',

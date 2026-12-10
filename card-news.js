@@ -181,5 +181,10 @@ window.CARD_NEWS = [
     id: "2026-12-07-reveals",
     title: "EB06-003 Shanks, EB06-016 Kuro, EB06-052 Ushiano, ST37-012 Chaka & Pell, ST38-005 Miss Doublefinger (unofficial English)",
     ids: ["EB06-003", "EB06-016", "EB06-052", "ST37-012", "ST38-005"]
+  },
+  {
+    id: "2026-12-10-eb06",
+    title: "EB06-058 Monkey.D.Dragon, EB06-055 Dracule Mihawk, EB06-045 Nami, EB06-037 Smoker, EB06-022 Arlong, EB06-009 Roronoa Zoro (unofficial English)",
+    ids: ["EB06-058", "EB06-055", "EB06-045", "EB06-037", "EB06-022", "EB06-009"]
   }
 ];
