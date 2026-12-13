@@ -186,5 +186,10 @@ window.CARD_NEWS = [
     id: "2026-12-10-eb06",
     title: "EB06-058 Monkey.D.Dragon, EB06-055 Dracule Mihawk, EB06-045 Nami, EB06-037 Smoker, EB06-022 Arlong, EB06-009 Roronoa Zoro (unofficial English)",
     ids: ["EB06-058", "EB06-055", "EB06-045", "EB06-037", "EB06-022", "EB06-009"]
+  },
+  {
+    id: "2026-12-13-st37-st38",
+    title: "ST-37 & ST-38 full deck lists (unofficial English)",
+    ids: ["ST37-002", "ST37-003", "ST37-004", "ST37-008", "ST37-009", "ST37-010", "ST37-011", "ST37-014", "ST37-017", "ST38-002", "ST38-006", "ST38-007", "ST38-009", "ST38-012", "ST38-013", "ST38-014", "ST38-016"]
   }
 ];
