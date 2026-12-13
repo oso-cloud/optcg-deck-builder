@@ -70,6 +70,28 @@ function check(cond, msg, extra) {
   if (!cond) fails.push(msg + (extra ? ' ' + JSON.stringify(extra) : ''));
 }
 
+// 2026-12-13 ST-37 / ST-38 full deck lists. English text is unofficial.
+const DEC13_CARDS = {
+  'ST37-002': { name: 'Usopp', includes: ['[Blocker]', 'new target of the attack', '[On K.O.]', '2000 power or less'], types: 'Alabasta Straw Hat Crew', tags: ['Character', 'Red', 'Cost 2', 'Power 1000', 'Counter +1000', 'Ranged', 'C'], img: 'st37/ST37-002.webp' },
+  'ST37-003': { name: 'Sanji', includes: ['[On Play]', '{Alabasta}', 'base power of 4000 or less'], types: 'Alabasta Straw Hat Crew', tags: ['Character', 'Red', 'Cost 2', 'Power 3000', 'Counter +2000', 'Strike', 'C'], img: 'st37/ST37-003.webp' },
+  'ST37-004': { name: 'Tony Tony.Chopper', exactText: '(no effect text)', types: 'Animal Alabasta Straw Hat Crew', tags: ['Character', 'Red', 'Cost 4', 'Power 6000', 'Counter +1000', 'Strike', 'C'], img: 'st37/ST37-004.webp' },
+  'ST37-008': { name: 'Roronoa Zoro', includes: ['[DON!! x1]', '+1000 power'], types: 'Alabasta Straw Hat Crew', tags: ['Character', 'Red', 'Cost 2', 'Power 4000', 'Slash', 'C'], noCounter: true, img: 'st37/ST37-008.webp' },
+  'ST37-009': { name: 'Igaram', includes: ['{Alabasta}', 'removed from the field', "bottom of its owner's deck"], types: 'Alabasta', tags: ['Character', 'Blue', 'Cost 1', 'Power 2000', 'Counter +2000', 'Ranged', 'C'], img: 'st37/ST37-009.webp' },
+  'ST37-010': { name: 'Kohza', includes: ['[On Play] Draw 1 card', '[On K.O.]', 'trashes 1 card from their hand'], types: 'Alabasta', tags: ['Character', 'Blue', 'Cost 2', 'Power 3000', 'Counter +1000', 'Slash', 'C'], img: 'st37/ST37-010.webp' },
+  'ST37-011': { name: 'Smoker', exactText: '(no effect text)', types: 'Alabasta Navy', tags: ['Character', 'Blue', 'Cost 6', 'Power 8000', 'Counter +1000', 'Special', 'C'], img: 'st37/ST37-011.webp' },
+  'ST37-014': { name: 'Matsuge', includes: ['{Alabasta}', 'gains [Blocker]'], types: 'Animal Alabasta', tags: ['Character', 'Blue', 'Cost 1', 'Power 1000', 'Counter +1000', 'Strike', 'C'], img: 'st37/ST37-014.webp' },
+  'ST37-017': { name: "I'll Surpass You!!!!", includes: ['[Main]', 'base power of 10000 or less', '[Trigger]', '−3000 power'], types: 'Alabasta Straw Hat Crew', tags: ['Event', 'Red', 'Cost 6', 'C'], noPower: true, noCounter: true, img: 'st37/ST37-017.webp' },
+  'ST38-002': { name: 'Miss Wednesday', exactText: '(no effect text)', types: 'Baroque Works', tags: ['Character', 'Blue', 'Cost 5', 'Power 6000', 'Counter +2000', 'Slash', 'C'], img: 'st38/ST38-002.webp' },
+  'ST38-006': { name: 'Miss Valentine (Mikita)', includes: ['[On K.O.]', '"Baroque Works"', 'draw 2 cards'], types: 'Baroque Works', tags: ['Character', 'Blue', 'Cost 4', 'Power 5000', 'Counter +1000', 'Strike', 'C'], img: 'st38/ST38-006.webp' },
+  'ST38-007': { name: 'Miss Merry Christmas (Drophy)', includes: ['[Blocker]', '[On K.O.]', '4 or fewer cards', 'draw 1 card'], types: 'Baroque Works', tags: ['Character', 'Blue', 'Cost 3', 'Power 2000', 'Counter +1000', 'Slash', 'C'], img: 'st38/ST38-007.webp' },
+  'ST38-009': { name: 'Mr.1 (Daz Bonez)', includes: ['10 or more cards in your trash', 'gains [Rush]'], types: 'Baroque Works', tags: ['Character', 'Black', 'Cost 5', 'Power 6000', 'Slash', 'C'], noCounter: true, img: 'st38/ST38-009.webp' },
+  'ST38-012': { name: 'Mr.4 (Babe)', includes: ['[Activate: Main] [Once Per Turn]', '"Baroque Works"', '+2000 power', "opponent's next End Phase"], types: 'Baroque Works', tags: ['Character', 'Black', 'Cost 5', 'Power 6000', 'Counter +1000', 'Strike', 'C'], img: 'st38/ST38-012.webp' },
+  'ST38-013': { name: 'Mr.5 (Gem)', includes: ['[On Play]', 'base cost of 4 or more', 'cost of 5 or less', '[On K.O.]', 'trashes 2 cards'], types: 'Baroque Works', tags: ['Character', 'Black', 'Cost 6', 'Power 7000', 'Counter +1000', 'Special', 'C'], img: 'st38/ST38-013.webp' },
+  'ST38-014': { name: 'Mr.9', exactText: '(no effect text)', types: 'Baroque Works', tags: ['Character', 'Black', 'Cost 4', 'Power 6000', 'Counter +1000', 'Strike', 'C'], img: 'st38/ST38-014.webp' },
+  'ST38-016': { name: 'Who the Hell Do You Think I Am!!!', includes: ['[Main]', 'rest 1 of your DON!!', '"Baroque Works"', '[Counter]', '+4000 power'], types: 'The Seven Warlords of the Sea Baroque Works', tags: ['Event', 'Black', 'Cost 1', 'C'], noPower: true, noCounter: true, img: 'st38/ST38-016.webp' },
+};
+const DEC13_IDS = Object.keys(DEC13_CARDS);
+
 async function layout(page) {
   return page.evaluate(() => {
     const iw = innerWidth, ih = innerHeight;
@@ -292,25 +314,42 @@ async function run(browserType, label, contextOpts, insets, shots) {
     return { bad, doc: document.documentElement.scrollWidth > iw + 1 };
   });
   check(!newsFit.doc && newsFit.bad.length === 0, `${label} news text fits`, newsFit);
-  const newsHas = await page.evaluate(() => {
+  const newsHas = await page.evaluate((dec13) => {
     const rows = [...document.querySelectorAll('#newsList .newsrow')];
     const batch = (document.querySelector('#newsList .newsbatch')?.innerText || '').toLowerCase();
     const text = rows.map(r => r.innerText || '');
-    const ids = ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058'];
-    const priorIds = ['EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017'];
+    const head = dec13.map(([id, name, color], i) => {
+      const row = (text[i] || '').toLowerCase();
+      return row.includes(id.toLowerCase()) && row.includes(name.toLowerCase()) && row.includes(color);
+    });
+    const priorIds = ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017'];
     return {
-      first: text[0] || '',
-      second: text[1] || '',
-      third: text[2] || '',
-      fourth: text[3] || '',
-      fifth: text[4] || '',
-      sixth: text[5] || '',
+      headOk: head.every(Boolean),
+      head: text.slice(0, dec13.length),
       batch,
-      ids: ids.filter(id => text.some(t => t.includes(id))),
       prior: priorIds.filter(id => text.some(t => t.includes(id))),
+      priorWanted: priorIds.length,
     };
-  });
-  check(newsHas.ids.length === 6 && newsHas.prior.length === 18 && newsHas.first.includes('EB06-009') && newsHas.first.includes('Roronoa Zoro') && /red/i.test(newsHas.first) && newsHas.second.includes('EB06-022') && newsHas.second.includes('Arlong') && /blue/i.test(newsHas.second) && newsHas.third.includes('EB06-037') && newsHas.third.includes('Smoker') && /purple/i.test(newsHas.third) && newsHas.fourth.includes('EB06-045') && newsHas.fourth.includes('Nami') && /black/i.test(newsHas.fourth) && newsHas.fifth.includes('EB06-055') && newsHas.fifth.includes('Dracule Mihawk') && /yellow/i.test(newsHas.fifth) && newsHas.sixth.includes('EB06-058') && newsHas.sixth.includes('Monkey.D.Dragon') && /yellow/i.test(newsHas.sixth) && newsHas.batch.includes('eb06-058') && newsHas.batch.includes('dragon') && newsHas.batch.includes('nami') && newsHas.batch.includes('zoro') && newsHas.batch.includes('unofficial'), `${label} news lists the 2026-12-10 cards`, newsHas);
+  }, [
+    ['ST37-002', 'Usopp', 'red'],
+    ['ST37-003', 'Sanji', 'red'],
+    ['ST37-004', 'Tony Tony.Chopper', 'red'],
+    ['ST37-008', 'Roronoa Zoro', 'red'],
+    ['ST37-009', 'Igaram', 'blue'],
+    ['ST37-010', 'Kohza', 'blue'],
+    ['ST37-011', 'Smoker', 'blue'],
+    ['ST37-014', 'Matsuge', 'blue'],
+    ['ST37-017', "I'll Surpass You!!!!", 'red'],
+    ['ST38-002', 'Miss Wednesday', 'blue'],
+    ['ST38-006', 'Miss Valentine (Mikita)', 'blue'],
+    ['ST38-007', 'Miss Merry Christmas (Drophy)', 'blue'],
+    ['ST38-009', 'Mr.1 (Daz Bonez)', 'black'],
+    ['ST38-012', 'Mr.4 (Babe)', 'black'],
+    ['ST38-013', 'Mr.5 (Gem)', 'black'],
+    ['ST38-014', 'Mr.9', 'black'],
+    ['ST38-016', 'Who the Hell Do You Think I Am!!!', 'black'],
+  ]);
+  check(newsHas.headOk && newsHas.prior.length === newsHas.priorWanted && newsHas.batch.includes('st-37') && newsHas.batch.includes('st-38') && newsHas.batch.includes('full deck') && newsHas.batch.includes('unofficial'), `${label} news lists the 2026-12-13 cards`, newsHas);
   if (shots.news) await page.screenshot({ path: path.join(out, shots.news) });
 
   await page.click('#newsClose');
@@ -352,7 +391,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
   await page.click('#newsClose');
 
   // Long effect text, long names, and leaders, opened the same way a News row opens a card.
-  for (const id of ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017', 'ST37-001', 'ST37-006', 'ST37-007', 'ST37-015', 'ST38-001', 'ST38-004', 'ST38-008', 'ST38-015', 'OP18-006', 'OP18-118', 'OP18-117', 'OP18-079']) {
+  for (const id of ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017', 'ST37-001', 'ST37-006', 'ST37-007', 'ST37-015', 'ST38-001', 'ST38-004', 'ST38-008', 'ST38-015', 'OP18-006', 'OP18-118', 'OP18-117', 'OP18-079', ...DEC13_IDS]) {
     const opened = await page.evaluate((cardId) => {
       const c = byId.get(cardId);
       if (!c) return null;
@@ -510,6 +549,16 @@ async function run(browserType, label, contextOpts, insets, shots) {
     if (id === 'OP18-079') {
       check(detail.tags.includes('Leader') && detail.tags.includes('Life 4') && detail.text.includes('[Activate: Main]'), `${label} OP18-079 leader`, { text: detail.text, tags: detail.tags });
     }
+    const dec13 = DEC13_CARDS[id];
+    if (dec13) {
+      const textOk = dec13.exactText ? detail.text === dec13.exactText : dec13.includes.every(s => detail.text.includes(s));
+      const typesOk = detail.types === 'Types: ' + dec13.types;
+      const tagsOk = dec13.tags.every(t => detail.tags.includes(t));
+      const noCounter = !dec13.noCounter || !detail.tags.some(t => t.startsWith('Counter'));
+      const noPower = !dec13.noPower || !detail.tags.some(t => t.startsWith('Power'));
+      const unofficial = detail.tags.some(t => t.includes('Unofficial English translation'));
+      check(detail.name === dec13.name && textOk && typesOk && tagsOk && noCounter && noPower && unofficial && detail.imgSrc.includes(dec13.img), `${label} ${id} text`, detail);
+    }
     if (shots[id]) await page.screenshot({ path: path.join(out, shots[id]) });
     await page.click('.modalclose');
   }
@@ -558,7 +607,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
   await page.click('.modalclose');
   await page.fill('#search', '');
 
-  for (const id of ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017']) {
+  for (const id of ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017', 'ST37-001', 'ST38-001', ...DEC13_IDS]) {
     await page.fill('#search', id);
     await page.waitForFunction((cardId) => {
       const el = document.querySelector('#grid .card');
@@ -583,8 +632,9 @@ async function run(browserType, label, contextOpts, insets, shots) {
         buttons,
       };
     });
-    const leader = id === 'EB06-001';
-    const names = { 'EB06-009': 'Roronoa Zoro', 'EB06-022': 'Arlong', 'EB06-037': 'Smoker', 'EB06-045': 'Nami', 'EB06-055': 'Dracule Mihawk', 'EB06-058': 'Monkey.D.Dragon', 'EB06-003': 'Shanks', 'EB06-016': 'Kuro', 'EB06-052': 'Ushiano', 'ST37-012': 'Chaka & Pell', 'ST38-005': 'Miss Doublefinger (Zala)', 'EB06-024': 'Buggy', 'EB06-033': 'Kaya & Merry', 'EB06-042': 'Usopp Pirates' };
+    const leader = id === 'EB06-001' || id === 'ST37-001' || id === 'ST38-001';
+    const names = { 'EB06-009': 'Roronoa Zoro', 'EB06-022': 'Arlong', 'EB06-037': 'Smoker', 'EB06-045': 'Nami', 'EB06-055': 'Dracule Mihawk', 'EB06-058': 'Monkey.D.Dragon', 'EB06-003': 'Shanks', 'EB06-016': 'Kuro', 'EB06-052': 'Ushiano', 'ST37-012': 'Chaka & Pell', 'ST38-005': 'Miss Doublefinger (Zala)', 'EB06-024': 'Buggy', 'EB06-033': 'Kaya & Merry', 'EB06-042': 'Usopp Pirates', 'ST37-001': 'Monkey.D.Luffy', 'ST38-001': 'Mr.0 (Crocodile)' };
+    for (const [cardId, card] of Object.entries(DEC13_CARDS)) names[cardId] = card.name;
     check(geom.id === id && !geom.nameCovered && !geom.artCovered && geom.buttons.length === (leader ? 1 : 2) && geom.buttons.every(b => b.h >= 34 && b.w >= 40) && (!names[id] || geom.name === names[id]), `${label} ${id} controls sit under the name`, geom);
     if (leader) check(geom.buttons[0].text.includes('Leader') && geom.buttons[0].w >= geom.artW * 0.7, `${label} leader control stays tappable`, geom);
   }
@@ -619,10 +669,16 @@ async function run(browserType, label, contextOpts, insets, shots) {
     await page.fill('#search', 'ST37-016');
     await page.waitForFunction(() => document.querySelector('#grid .card[data-id="ST37-016"] .b-add'));
     await page.click('#grid .card[data-id="ST37-016"] .b-add');
+    await page.fill('#search', 'ST37-017');
+    await page.waitForFunction(() => document.querySelector('#grid .card[data-id="ST37-017"] .b-add'));
+    await page.click('#grid .card[data-id="ST37-017"] .b-add');
+    await page.fill('#search', 'ST38-016');
+    await page.waitForFunction(() => document.querySelector('#grid .card[data-id="ST38-016"] .b-add'));
+    await page.click('#grid .card[data-id="ST38-016"] .b-add');
     await page.waitForFunction(() => {
       const store = JSON.parse(localStorage.getItem('optcg_decks_v2'));
       const cards = store.decks[store.cur].cards;
-      return cards['ST38-017'] === 1 && cards['ST37-016'] === 1;
+      return cards['ST38-017'] === 1 && cards['ST37-016'] === 1 && cards['ST37-017'] === 1 && cards['ST38-016'] === 1;
     });
     await page.click('#btnDeckPanel');
     await page.waitForFunction(() => {
@@ -643,7 +699,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
         };
       });
     });
-    check(rows.some(r => r.name.includes('Poison')) && rows.some(r => r.name.includes("Don't Understand")) && rows.every(r => !r.covered && !r.wide), `${label} deck names clear of +/-`, rows);
+    check(rows.some(r => r.name.includes('Poison')) && rows.some(r => r.name.includes("Don't Understand")) && rows.some(r => r.name.includes('Surpass')) && rows.some(r => r.name.includes('Who the Hell')) && rows.every(r => !r.covered && !r.wide), `${label} deck names clear of +/-`, rows);
     if (shots.deckNew) await page.screenshot({ path: path.join(out, shots.deckNew) });
   } finally {
     await page.evaluate((raw) => {
@@ -1060,6 +1116,14 @@ await run(webkit, 'webkit-iphone16', iphone(393, 852, 3), island, {
   'EB06-052': 'webkit-iphone16-eb06-052.png',
   'ST37-012': 'webkit-iphone16-st37-012.png',
   'ST38-005': 'webkit-iphone16-st38-005.png',
+  'ST37-002': 'webkit-iphone16-st37-002.png',
+  'ST37-004': 'webkit-iphone16-st37-004.png',
+  'ST37-014': 'webkit-iphone16-st37-014.png',
+  'ST37-017': 'webkit-iphone16-st37-017.png',
+  'ST38-007': 'webkit-iphone16-st38-007.png',
+  'ST38-009': 'webkit-iphone16-st38-009.png',
+  'ST38-013': 'webkit-iphone16-st38-013.png',
+  'ST38-016': 'webkit-iphone16-st38-016.png',
   'EB06-033': 'webkit-iphone16-eb06-033.png',
   'EB06-042': 'webkit-iphone16-eb06-042.png',
   'ST37-013': 'webkit-iphone16-st37-013.png',
@@ -1097,6 +1161,10 @@ await run(chromium, 'chromium-360', android(360, 740), null, {
   'EB06-052': 'chromium-360-eb06-052.png',
   'ST37-012': 'chromium-360-st37-012.png',
   'ST38-005': 'chromium-360-st38-005.png',
+  'ST37-010': 'chromium-360-st37-010.png',
+  'ST37-017': 'chromium-360-st37-017.png',
+  'ST38-012': 'chromium-360-st38-012.png',
+  'ST38-016': 'chromium-360-st38-016.png',
   'EB06-033': 'chromium-360-eb06-033.png',
   'EB06-042': 'chromium-360-eb06-042.png',
   'ST37-016': 'chromium-360-st37-016.png',
@@ -1124,6 +1192,9 @@ await run(chromium, 'chromium-390', android(390, 844), null, {
   'EB06-052': 'chromium-390-eb06-052.png',
   'ST37-012': 'chromium-390-st37-012.png',
   'ST38-005': 'chromium-390-st38-005.png',
+  'ST37-004': 'chromium-390-st37-004.png',
+  'ST38-007': 'chromium-390-st38-007.png',
+  'ST38-013': 'chromium-390-st38-013.png',
   'EB06-033': 'chromium-390-eb06-033.png',
   'EB06-042': 'chromium-390-eb06-042.png',
   'ST37-013': 'chromium-390-st37-013.png',
@@ -1155,6 +1226,9 @@ await run(chromium, 'chromium-412', android(412, 915), null, {
   'EB06-052': 'chromium-412-eb06-052.png',
   'ST37-012': 'chromium-412-st37-012.png',
   'ST38-005': 'chromium-412-st38-005.png',
+  'ST37-008': 'chromium-412-st37-008.png',
+  'ST37-017': 'chromium-412-st37-017.png',
+  'ST38-016': 'chromium-412-st38-016.png',
   'EB06-033': 'chromium-412-eb06-033.png',
   'EB06-042': 'chromium-412-eb06-042.png',
   'ST38-017': 'chromium-412-st38-017.png',
