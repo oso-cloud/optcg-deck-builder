@@ -191,5 +191,10 @@ window.CARD_NEWS = [
     id: "2026-12-13-st37-st38",
     title: "ST-37 & ST-38 full deck lists (unofficial English)",
     ids: ["ST37-002", "ST37-003", "ST37-004", "ST37-008", "ST37-009", "ST37-010", "ST37-011", "ST37-014", "ST37-017", "ST38-002", "ST38-006", "ST38-007", "ST38-009", "ST38-012", "ST38-013", "ST38-014", "ST38-016"]
+  },
+  {
+    id: "2026-12-16-eb06",
+    title: "EB-06 reveals: Lucky.Roux, Alvida, Hatchan (unofficial English)",
+    ids: ["EB06-025", "EB06-013", "EB06-008"]
   }
 ];
