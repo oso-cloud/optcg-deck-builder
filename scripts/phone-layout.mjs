@@ -92,6 +92,14 @@ const DEC13_CARDS = {
 };
 const DEC13_IDS = Object.keys(DEC13_CARDS);
 
+// 2026-12-16 EB-06 reveals. English text is unofficial. Officially revealed by Bandai JP.
+const DEC16_CARDS = {
+  'EB06-008': { name: 'Lucky.Roux', includes: ["[On Your Opponent's Attack]", '6000 power or less'], types: 'East Blue Red-Haired Pirates', tags: ['Character', 'Red', 'Cost 5', 'Power 5000', 'Counter +2000', 'Ranged', 'C'], img: 'eb06/EB06-008.webp' },
+  'EB06-013': { name: 'Alvida', includes: ['{East Blue}', 'removed from the field', 'you may rest this Character instead', '[Blocker]'], types: 'East Blue Alvida Pirates', tags: ['Character', 'Green', 'Cost 2', 'Power 1000', 'Counter +1000', 'Strike', 'C'], img: 'eb06/EB06-013.webp' },
+  'EB06-025': { name: 'Hatchan', includes: ['[On K.O.]', 'Draw 2 cards', 'trash 1 card from your hand', '[Activate: Main]', 'bottom of your deck'], types: 'Fish-Man East Blue Arlong Pirates', tags: ['Character', 'Blue', 'Cost 1', 'Power 2000', 'Counter +2000', 'Slash', 'C'], img: 'eb06/EB06-025.webp' },
+};
+const DEC16_IDS = Object.keys(DEC16_CARDS);
+
 async function layout(page) {
   return page.evaluate(() => {
     const iw = innerWidth, ih = innerHeight;
@@ -322,7 +330,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
       const row = (text[i] || '').toLowerCase();
       return row.includes(id.toLowerCase()) && row.includes(name.toLowerCase()) && row.includes(color);
     });
-    const priorIds = ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017'];
+    const priorIds = ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017', 'ST37-002', 'ST37-003', 'ST37-004', 'ST37-008', 'ST37-009', 'ST37-010', 'ST37-011', 'ST37-014', 'ST37-017', 'ST38-002', 'ST38-006', 'ST38-007', 'ST38-009', 'ST38-012', 'ST38-013', 'ST38-014', 'ST38-016'];
     return {
       headOk: head.every(Boolean),
       head: text.slice(0, dec13.length),
@@ -331,25 +339,11 @@ async function run(browserType, label, contextOpts, insets, shots) {
       priorWanted: priorIds.length,
     };
   }, [
-    ['ST37-002', 'Usopp', 'red'],
-    ['ST37-003', 'Sanji', 'red'],
-    ['ST37-004', 'Tony Tony.Chopper', 'red'],
-    ['ST37-008', 'Roronoa Zoro', 'red'],
-    ['ST37-009', 'Igaram', 'blue'],
-    ['ST37-010', 'Kohza', 'blue'],
-    ['ST37-011', 'Smoker', 'blue'],
-    ['ST37-014', 'Matsuge', 'blue'],
-    ['ST37-017', "I'll Surpass You!!!!", 'red'],
-    ['ST38-002', 'Miss Wednesday', 'blue'],
-    ['ST38-006', 'Miss Valentine (Mikita)', 'blue'],
-    ['ST38-007', 'Miss Merry Christmas (Drophy)', 'blue'],
-    ['ST38-009', 'Mr.1 (Daz Bonez)', 'black'],
-    ['ST38-012', 'Mr.4 (Babe)', 'black'],
-    ['ST38-013', 'Mr.5 (Gem)', 'black'],
-    ['ST38-014', 'Mr.9', 'black'],
-    ['ST38-016', 'Who the Hell Do You Think I Am!!!', 'black'],
+    ['EB06-008', 'Lucky.Roux', 'red'],
+    ['EB06-013', 'Alvida', 'green'],
+    ['EB06-025', 'Hatchan', 'blue'],
   ]);
-  check(newsHas.headOk && newsHas.prior.length === newsHas.priorWanted && newsHas.batch.includes('st-37') && newsHas.batch.includes('st-38') && newsHas.batch.includes('full deck') && newsHas.batch.includes('unofficial'), `${label} news lists the 2026-12-13 cards`, newsHas);
+  check(newsHas.headOk && newsHas.prior.length === newsHas.priorWanted && newsHas.batch.includes('eb-06') && newsHas.batch.includes('lucky') && newsHas.batch.includes('alvida') && newsHas.batch.includes('hatchan') && newsHas.batch.includes('unofficial'), `${label} news lists the 2026-12-16 cards`, newsHas);
   if (shots.news) await page.screenshot({ path: path.join(out, shots.news) });
 
   await page.click('#newsClose');
@@ -391,7 +385,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
   await page.click('#newsClose');
 
   // Long effect text, long names, and leaders, opened the same way a News row opens a card.
-  for (const id of ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017', 'ST37-001', 'ST37-006', 'ST37-007', 'ST37-015', 'ST38-001', 'ST38-004', 'ST38-008', 'ST38-015', 'OP18-006', 'OP18-118', 'OP18-117', 'OP18-079', ...DEC13_IDS]) {
+  for (const id of ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017', 'ST37-001', 'ST37-006', 'ST37-007', 'ST37-015', 'ST38-001', 'ST38-004', 'ST38-008', 'ST38-015', 'OP18-006', 'OP18-118', 'OP18-117', 'OP18-079', ...DEC13_IDS, ...DEC16_IDS]) {
     const opened = await page.evaluate((cardId) => {
       const c = byId.get(cardId);
       if (!c) return null;
@@ -559,6 +553,14 @@ async function run(browserType, label, contextOpts, insets, shots) {
       const unofficial = detail.tags.some(t => t.includes('Unofficial English translation'));
       check(detail.name === dec13.name && textOk && typesOk && tagsOk && noCounter && noPower && unofficial && detail.imgSrc.includes(dec13.img), `${label} ${id} text`, detail);
     }
+    const dec16 = DEC16_CARDS[id];
+    if (dec16) {
+      const textOk = dec16.includes.every(s => detail.text.includes(s));
+      const typesOk = detail.types === 'Types: ' + dec16.types;
+      const tagsOk = dec16.tags.every(t => detail.tags.includes(t));
+      const unofficial = detail.tags.some(t => t.includes('Unofficial English translation'));
+      check(detail.name === dec16.name && textOk && typesOk && tagsOk && unofficial && detail.imgSrc.includes(dec16.img), `${label} ${id} text`, detail);
+    }
     if (shots[id]) await page.screenshot({ path: path.join(out, shots[id]) });
     await page.click('.modalclose');
   }
@@ -607,7 +609,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
   await page.click('.modalclose');
   await page.fill('#search', '');
 
-  for (const id of ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017', 'ST37-001', 'ST38-001', ...DEC13_IDS]) {
+  for (const id of ['EB06-009', 'EB06-022', 'EB06-037', 'EB06-045', 'EB06-055', 'EB06-058', 'EB06-003', 'EB06-016', 'EB06-052', 'ST37-012', 'ST38-005', 'EB06-024', 'EB06-033', 'EB06-042', 'EB06-001', 'EB06-007', 'EB06-017', 'ST37-005', 'ST37-013', 'ST37-016', 'ST38-003', 'ST38-010', 'ST38-011', 'ST38-017', 'ST37-001', 'ST38-001', ...DEC13_IDS, ...DEC16_IDS]) {
     await page.fill('#search', id);
     await page.waitForFunction((cardId) => {
       const el = document.querySelector('#grid .card');
@@ -635,6 +637,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
     const leader = id === 'EB06-001' || id === 'ST37-001' || id === 'ST38-001';
     const names = { 'EB06-009': 'Roronoa Zoro', 'EB06-022': 'Arlong', 'EB06-037': 'Smoker', 'EB06-045': 'Nami', 'EB06-055': 'Dracule Mihawk', 'EB06-058': 'Monkey.D.Dragon', 'EB06-003': 'Shanks', 'EB06-016': 'Kuro', 'EB06-052': 'Ushiano', 'ST37-012': 'Chaka & Pell', 'ST38-005': 'Miss Doublefinger (Zala)', 'EB06-024': 'Buggy', 'EB06-033': 'Kaya & Merry', 'EB06-042': 'Usopp Pirates', 'ST37-001': 'Monkey.D.Luffy', 'ST38-001': 'Mr.0 (Crocodile)' };
     for (const [cardId, card] of Object.entries(DEC13_CARDS)) names[cardId] = card.name;
+    for (const [cardId, card] of Object.entries(DEC16_CARDS)) names[cardId] = card.name;
     check(geom.id === id && !geom.nameCovered && !geom.artCovered && geom.buttons.length === (leader ? 1 : 2) && geom.buttons.every(b => b.h >= 34 && b.w >= 40) && (!names[id] || geom.name === names[id]), `${label} ${id} controls sit under the name`, geom);
     if (leader) check(geom.buttons[0].text.includes('Leader') && geom.buttons[0].w >= geom.artW * 0.7, `${label} leader control stays tappable`, geom);
   }
@@ -1126,6 +1129,9 @@ await run(webkit, 'webkit-iphone16', iphone(393, 852, 3), island, {
   'ST38-016': 'webkit-iphone16-st38-016.png',
   'EB06-033': 'webkit-iphone16-eb06-033.png',
   'EB06-042': 'webkit-iphone16-eb06-042.png',
+  'EB06-008': 'webkit-iphone16-eb06-008.png',
+  'EB06-013': 'webkit-iphone16-eb06-013.png',
+  'EB06-025': 'webkit-iphone16-eb06-025.png',
   'ST37-013': 'webkit-iphone16-st37-013.png',
   'ST37-016': 'webkit-iphone16-st37-016.png',
   'ST38-017': 'webkit-iphone16-st38-017.png',
@@ -1167,6 +1173,8 @@ await run(chromium, 'chromium-360', android(360, 740), null, {
   'ST38-016': 'chromium-360-st38-016.png',
   'EB06-033': 'chromium-360-eb06-033.png',
   'EB06-042': 'chromium-360-eb06-042.png',
+  'EB06-008': 'chromium-360-eb06-008.png',
+  'EB06-025': 'chromium-360-eb06-025.png',
   'ST37-016': 'chromium-360-st37-016.png',
   'ST38-017': 'chromium-360-st38-017.png',
   deckNew: 'chromium-360-deck-new.png',
@@ -1197,6 +1205,7 @@ await run(chromium, 'chromium-390', android(390, 844), null, {
   'ST38-013': 'chromium-390-st38-013.png',
   'EB06-033': 'chromium-390-eb06-033.png',
   'EB06-042': 'chromium-390-eb06-042.png',
+  'EB06-013': 'chromium-390-eb06-013.png',
   'ST37-013': 'chromium-390-st37-013.png',
   'ST38-010': 'chromium-390-st38-010.png',
   deckNew: 'chromium-390-deck-new.png',
@@ -1231,6 +1240,9 @@ await run(chromium, 'chromium-412', android(412, 915), null, {
   'ST38-016': 'chromium-412-st38-016.png',
   'EB06-033': 'chromium-412-eb06-033.png',
   'EB06-042': 'chromium-412-eb06-042.png',
+  'EB06-008': 'chromium-412-eb06-008.png',
+  'EB06-013': 'chromium-412-eb06-013.png',
+  'EB06-025': 'chromium-412-eb06-025.png',
   'ST38-017': 'chromium-412-st38-017.png',
   deckNew: 'chromium-412-deck-new.png',
 });
