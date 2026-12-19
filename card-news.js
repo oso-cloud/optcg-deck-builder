@@ -196,5 +196,10 @@ window.CARD_NEWS = [
     id: "2026-12-16-eb06",
     title: "EB-06 reveals: Lucky.Roux, Alvida, Hatchan (unofficial English)",
     ids: ["EB06-025", "EB06-013", "EB06-008"]
+  },
+  {
+    id: "2026-12-19-eb06",
+    title: "EB-06 reveals: Sanji, Adio & Divine Breath, Lucy, Scopper Gaban, Monkey.D.Luffy, Gan.Fall & Pierre (unofficial English); Crocus, Koby, Jiron",
+    ids: ["EB06-002", "EB06-012", "EB06-027", "EB06-034", "EB06-036", "EB06-044", "EB06-047", "EB06-053", "EB06-056"]
   }
 ];
