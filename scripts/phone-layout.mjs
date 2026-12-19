@@ -452,9 +452,14 @@ async function run(browserType, label, contextOpts, insets, shots) {
         imgSrc: document.querySelector('#modalbox img').getAttribute('src') || '',
         imgH: document.querySelector('#modalbox img').naturalHeight,
         imgShown: document.querySelector('#modalbox img').getBoundingClientRect().height,
+        imgClipped: (() => {
+          const img = document.querySelector('#modalbox img').getBoundingClientRect();
+          const art = document.querySelector('.modal-art').getBoundingClientRect();
+          return img.top < art.top - 1 || img.bottom > art.bottom + 1 || img.left < art.left - 1 || img.right > art.right + 1;
+        })(),
       };
     });
-    check(detail.boxIn && !detail.doc && !detail.info && !detail.textWide && !detail.nameWide && !detail.tagWide && detail.imgH > 400 && detail.imgShown > 80, `${label} ${id} fits`, detail);
+    check(detail.boxIn && !detail.doc && !detail.info && !detail.textWide && !detail.nameWide && !detail.tagWide && detail.imgH > 400 && detail.imgShown > 80 && !detail.imgClipped, `${label} ${id} fits`, detail);
     if (id === 'EB06-001') {
       check(detail.name === 'Monkey.D.Luffy' && detail.text.includes('[Activate: Main]') && detail.text.includes('{East Blue}') && detail.text.includes("{Straw Hat Crew}") && detail.text.includes("opponent's Leader") && detail.types.includes('East Blue') && detail.types.includes('Straw Hat Crew') && detail.tags.includes('Leader') && detail.tags.includes('Red Black') && detail.tags.includes('Life 4') && detail.tags.includes('Power 5000') && detail.tags.includes('Strike') && detail.tags.includes('L') && !detail.tags.some(t => t.startsWith('Cost')) && !detail.tags.some(t => t.startsWith('Counter')) && detail.tags.some(t => t.includes('Unofficial English translation')) && detail.imgSrc.includes('eb06/EB06-001.webp'), `${label} EB06-001 text`, detail);
     }
