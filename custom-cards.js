@@ -1,4 +1,4 @@
-// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01; EB06 promo crops, 2026-12-04; EB06 promo crops and Tier One scans, 2026-12-07; Tier One EB06 card images, 2026-12-10; Tier One ST37/ST38 full deck lists, 2026-12-13; Tier One EB06 card images and one official promo crop, 2026-12-16; Tier One EB06 card images and one official English promo crop, 2026-12-19)
+// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01; EB06 promo crops, 2026-12-04; EB06 promo crops and Tier One scans, 2026-12-07; Tier One EB06 card images, 2026-12-10; Tier One ST37/ST38 full deck lists, 2026-12-13; Tier One EB06 card images and one official promo crop, 2026-12-16; Tier One EB06 card images and one official English promo crop, 2026-12-19; official English EB06 promo crops, 2026-12-22)
 window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
  {
   "id": "OP17-001",
@@ -6206,5 +6206,56 @@ window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
   "counter": 1000,
   "attr": "Strike",
   "img": "eb06/EB06-056.webp"
+ },
+ {
+  "id": "EB06-018",
+  "name": "Lim",
+  "text": "[On Play]/[On K.O.] Look at 5 cards from the top of your deck; reveal up to 2 {ODYSSEY} type cards and add them to your hand. Then, place the rest at the bottom of your deck in any order.\n[Activate: Main] [Once Per Turn] If you have no other [Lim] with a base cost of 5, set up to 2 of your DON!! cards as active.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "C",
+  "color": "Green",
+  "type": "Character",
+  "life": null,
+  "cost": 5,
+  "power": 3000,
+  "subs": "ODYSSEY",
+  "counter": 1000,
+  "attr": "Wisdom",
+  "img": "eb06/EB06-018.webp"
+ },
+ {
+  "id": "EB06-028",
+  "name": "Mr.Store",
+  "text": "This Character gains +1000 power for every 4 Events in your trash.\n[Once Per Turn] If this Character would be removed from the field by your opponent's effect, you may trash 2 cards from your hand instead.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "C",
+  "color": "Blue",
+  "type": "Character",
+  "life": null,
+  "cost": 4,
+  "power": 5000,
+  "subs": "Dressrosa Blackbeard Pirates",
+  "counter": 1000,
+  "attr": "Strike",
+  "img": "eb06/EB06-028.webp"
+ },
+ {
+  "id": "EB06-035",
+  "name": "Silvers Rayleigh",
+  "text": "[On Play] If you have any DON!! cards given, play up to 1 Character card with a type including \"Roger Pirates\" and 7000 power or less other than [Silvers Rayleigh] from your hand.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "C",
+  "color": "Purple",
+  "type": "Character",
+  "life": null,
+  "cost": 6,
+  "power": 7000,
+  "subs": "Former Roger Pirates",
+  "counter": 1000,
+  "attr": "Slash",
+  "img": "eb06/EB06-035.webp"
  }
 ]);
