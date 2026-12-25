@@ -206,5 +206,10 @@ window.CARD_NEWS = [
     id: "2026-12-22-eb06",
     title: "EB-06 reveals: Lim, Mr.Store, Silvers Rayleigh",
     ids: ["EB06-018", "EB06-028", "EB06-035"]
+  },
+  {
+    id: "2026-12-25-eb06",
+    title: "EB-06 reveals: Higuma, Krieg, Brook",
+    ids: ["EB06-004", "EB06-015", "EB06-046"]
   }
 ];
