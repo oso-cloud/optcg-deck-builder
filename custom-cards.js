@@ -1,4 +1,4 @@
-// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01; EB06 promo crops, 2026-12-04; EB06 promo crops and Tier One scans, 2026-12-07; Tier One EB06 card images, 2026-12-10; Tier One ST37/ST38 full deck lists, 2026-12-13; Tier One EB06 card images and one official promo crop, 2026-12-16; Tier One EB06 card images and one official English promo crop, 2026-12-19; official English EB06 promo crops, 2026-12-22)
+// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01; EB06 promo crops, 2026-12-04; EB06 promo crops and Tier One scans, 2026-12-07; Tier One EB06 card images, 2026-12-10; Tier One ST37/ST38 full deck lists, 2026-12-13; Tier One EB06 card images and one official promo crop, 2026-12-16; Tier One EB06 card images and one official English promo crop, 2026-12-19; official English EB06 promo crops, 2026-12-22; official English EB06 promo crops, 2026-12-25)
 window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
  {
   "id": "OP17-001",
@@ -6257,5 +6257,56 @@ window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
   "counter": 1000,
   "attr": "Slash",
   "img": "eb06/EB06-035.webp"
+ },
+ {
+  "id": "EB06-004",
+  "name": "Higuma",
+  "text": "[On Play] K.O. up to 1 of your opponent's Characters with 2000 base power or less.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "R",
+  "color": "Red",
+  "type": "Character",
+  "life": null,
+  "cost": 1,
+  "power": 1000,
+  "subs": "East Blue Mountain Bandits",
+  "counter": 2000,
+  "attr": "Slash",
+  "img": "eb06/EB06-004.webp"
+ },
+ {
+  "id": "EB06-015",
+  "name": "Krieg",
+  "text": "[Blocker] (After your opponent declares an attack, you may rest this card to make it the new target of the attack.)\n[On Play] You may trash 1 {East Blue} type card from your hand: Draw 2 cards, and give up to 1 rested DON!! card to its owner's Leader or 1 of their Characters.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "R",
+  "color": "Green",
+  "type": "Character",
+  "life": null,
+  "cost": 6,
+  "power": 8000,
+  "subs": "East Blue Krieg Pirates",
+  "counter": null,
+  "attr": "Slash",
+  "img": "eb06/EB06-015.webp"
+ },
+ {
+  "id": "EB06-046",
+  "name": "Brook",
+  "text": "[On Play] K.O. up to 1 of your opponent's Characters with a cost of 2 or less.\n[On K.O.] Play up to 1 [Laboon] with a cost of 5 or less from your trash.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "C",
+  "color": "Black",
+  "type": "Character",
+  "life": null,
+  "cost": 5,
+  "power": 6000,
+  "subs": "Straw Hat Crew",
+  "counter": 1000,
+  "attr": "Slash",
+  "img": "eb06/EB06-046.webp"
  }
 ]);
