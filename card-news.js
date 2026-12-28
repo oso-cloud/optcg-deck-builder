@@ -211,5 +211,10 @@ window.CARD_NEWS = [
     id: "2026-12-25-eb06",
     title: "EB-06 reveals: Higuma, Krieg, Brook",
     ids: ["EB06-004", "EB06-015", "EB06-046"]
+  },
+  {
+    id: "2026-12-28-eb06",
+    title: "EB-06 reveals: Lucy, Issho, Gecko Moria",
+    ids: ["EB06-026", "EB06-031", "EB06-043"]
   }
 ];
