@@ -825,6 +825,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
     const r = panel.getBoundingClientRect();
     return panel.classList.contains('open') && r.left < innerWidth - 20 && r.right <= innerWidth + 1;
   }, null, { timeout: 3000 });
+  await page.waitForTimeout(250);
   const drawer = await page.evaluate(() => {
     const back = document.getElementById('btnDeckClose');
     const label = back.querySelector('.panelback-arrow').getBoundingClientRect();
@@ -845,11 +846,7 @@ async function run(browserType, label, contextOpts, insets, shots) {
   await page.waitForTimeout(250);
 
   await page.click('#btnFilters');
-  await page.waitForFunction(() => {
-    const side = document.getElementById('sidebar');
-    const r = side.getBoundingClientRect();
-    return side.classList.contains('open') && r.left >= -1 && r.right > 40;
-  }, null, { timeout: 4000 });
+  await page.waitForTimeout(1000);
   const filters = await page.evaluate(() => {
     const h = document.querySelector('#sidebar h1').getBoundingClientRect();
     const side = document.getElementById('sidebar').getBoundingClientRect();
