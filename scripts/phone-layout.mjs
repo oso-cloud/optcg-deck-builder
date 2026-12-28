@@ -845,7 +845,11 @@ async function run(browserType, label, contextOpts, insets, shots) {
   await page.waitForTimeout(250);
 
   await page.click('#btnFilters');
-  await page.waitForTimeout(280);
+  await page.waitForFunction(() => {
+    const side = document.getElementById('sidebar');
+    const r = side.getBoundingClientRect();
+    return side.classList.contains('open') && r.left >= -1 && r.right > 40;
+  }, null, { timeout: 4000 });
   const filters = await page.evaluate(() => {
     const h = document.querySelector('#sidebar h1').getBoundingClientRect();
     const side = document.getElementById('sidebar').getBoundingClientRect();
