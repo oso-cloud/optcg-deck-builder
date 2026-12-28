@@ -1,4 +1,4 @@
-// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01; EB06 promo crops, 2026-12-04; EB06 promo crops and Tier One scans, 2026-12-07; Tier One EB06 card images, 2026-12-10; Tier One ST37/ST38 full deck lists, 2026-12-13; Tier One EB06 card images and one official promo crop, 2026-12-16; Tier One EB06 card images and one official English promo crop, 2026-12-19; official English EB06 promo crops, 2026-12-22; official English EB06 promo crops, 2026-12-25)
+// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01; EB06 promo crops, 2026-12-04; EB06 promo crops and Tier One scans, 2026-12-07; Tier One EB06 card images, 2026-12-10; Tier One ST37/ST38 full deck lists, 2026-12-13; Tier One EB06 card images and one official promo crop, 2026-12-16; Tier One EB06 card images and one official English promo crop, 2026-12-19; official English EB06 promo crops, 2026-12-22; official English EB06 promo crops, 2026-12-25; official English EB06 promo crops, 2026-12-28)
 window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
  {
   "id": "OP17-001",
@@ -6308,5 +6308,56 @@ window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
   "counter": 1000,
   "attr": "Slash",
   "img": "eb06/EB06-046.webp"
+ },
+ {
+  "id": "EB06-026",
+  "name": "Lucy",
+  "text": "[On Play] You may return 1 of your {Dressrosa} type Characters with 8000 base power or more to the owner's hand: Play up to 1 [Sabo] with a cost equal to or less than the number of DON!! cards on your field from your hand.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "R",
+  "color": "Blue",
+  "type": "Character",
+  "life": null,
+  "cost": 2,
+  "power": 3000,
+  "subs": "Dressrosa Straw Hat Crew",
+  "counter": 2000,
+  "attr": "Strike",
+  "img": "eb06/EB06-026.webp"
+ },
+ {
+  "id": "EB06-031",
+  "name": "Issho",
+  "text": "If the number of DON!! cards on your field is equal to or less than the number on your opponent's field, all of your {Navy} type Characters gain +3 cost.\n[On Play] DON!! −1: Up to 2 of your opponent's rested Characters with a cost of 9 or less will not become active in your opponent's next Refresh Phase.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "R",
+  "color": "Purple",
+  "type": "Character",
+  "life": null,
+  "cost": 7,
+  "power": 8000,
+  "subs": "Dressrosa Admiral Navy",
+  "counter": null,
+  "attr": "Slash",
+  "img": "eb06/EB06-031.webp"
+ },
+ {
+  "id": "EB06-043",
+  "name": "Gecko Moria",
+  "text": "All of your Characters gain +4 cost.\n[On Play] If your Leader has the {Thriller Bark Pirates} type, play up to 3 {Thriller Bark Pirates} type Character cards with a cost of 4 or less and different card names from your trash rested.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "R",
+  "color": "Black",
+  "type": "Character",
+  "life": null,
+  "cost": 9,
+  "power": 8000,
+  "subs": "The Seven Warlords of the Sea Thriller Bark Pirates",
+  "counter": null,
+  "attr": "Special",
+  "img": "eb06/EB06-043.webp"
  }
 ]);
