@@ -1,4 +1,4 @@
-// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01; EB06 promo crops, 2026-12-04; EB06 promo crops and Tier One scans, 2026-12-07; Tier One EB06 card images, 2026-12-10; Tier One ST37/ST38 full deck lists, 2026-12-13; Tier One EB06 card images and one official promo crop, 2026-12-16; Tier One EB06 card images and one official English promo crop, 2026-12-19; official English EB06 promo crops, 2026-12-22; official English EB06 promo crops, 2026-12-25; official English EB06 promo crops, 2026-12-28)
+// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01; EB06 promo crops, 2026-12-04; EB06 promo crops and Tier One scans, 2026-12-07; Tier One EB06 card images, 2026-12-10; Tier One ST37/ST38 full deck lists, 2026-12-13; Tier One EB06 card images and one official promo crop, 2026-12-16; Tier One EB06 card images and one official English promo crop, 2026-12-19; official English EB06 promo crops, 2026-12-22; official English EB06 promo crops, 2026-12-25; official English EB06 promo crops, 2026-12-28; official English EB06 promo crops, 2026-12-31)
 window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
  {
   "id": "OP17-001",
@@ -6359,5 +6359,56 @@ window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
   "counter": null,
   "attr": "Special",
   "img": "eb06/EB06-043.webp"
+ },
+ {
+  "id": "EB06-005",
+  "name": "Portgas.D.Ace",
+  "text": "[On Play] If your Leader is [Portgas.D.Ace], play up to 1 [Monkey.D.Luffy] with 6000 power or less or up to 1 Character card with a type including \"Whitebeard Pirates\" and 6000 power or less, from your hand. Then, you cannot play Character cards during this turn.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "R",
+  "color": "Red",
+  "type": "Character",
+  "life": null,
+  "cost": 6,
+  "power": 8000,
+  "subs": "Alabasta Whitebeard Pirates",
+  "counter": null,
+  "attr": "Special",
+  "img": "eb06/EB06-005.webp"
+ },
+ {
+  "id": "EB06-014",
+  "name": "Gaimon",
+  "text": "[On Play] Look at 4 cards from the top of your deck; reveal up to 1 {East Blue} type card and add it to your hand. Then, place the rest at the bottom of your deck in any order.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "R",
+  "color": "Green",
+  "type": "Character",
+  "life": null,
+  "cost": 1,
+  "power": 0,
+  "subs": "East Blue",
+  "counter": 2000,
+  "attr": "Wisdom",
+  "img": "eb06/EB06-014.webp"
+ },
+ {
+  "id": "EB06-057",
+  "name": "Perona",
+  "text": "[On K.O.] Draw 1 card.\n[Activate: Main] [Once Per Turn] Rest up to 1 of your opponent's Characters with a cost equal to or less than the number of your opponent's Life cards. Then, rest this Character.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "R",
+  "color": "Yellow",
+  "type": "Character",
+  "life": null,
+  "cost": 2,
+  "power": 2000,
+  "subs": "Thriller Bark Pirates",
+  "counter": 2000,
+  "attr": "Special",
+  "img": "eb06/EB06-057.webp"
  }
 ]);
