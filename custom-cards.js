@@ -1,4 +1,4 @@
-// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01; EB06 promo crops, 2026-12-04; EB06 promo crops and Tier One scans, 2026-12-07; Tier One EB06 card images, 2026-12-10; Tier One ST37/ST38 full deck lists, 2026-12-13; Tier One EB06 card images and one official promo crop, 2026-12-16; Tier One EB06 card images and one official English promo crop, 2026-12-19; official English EB06 promo crops, 2026-12-22; official English EB06 promo crops, 2026-12-25; official English EB06 promo crops, 2026-12-28; official English EB06 promo crops, 2026-12-31)
+// Auto-generated cards missing from optcgapi (source: dotgg.gg for OP17 and EB05; OPlayTCG + spoiler cross-check for OP18, 2026-10-25; Tier One scans for ST37/ST38, 2026-11-22; EB06 promo crops and Tier One main-list scans, 2026-12-01; EB06 promo crops, 2026-12-04; EB06 promo crops and Tier One scans, 2026-12-07; Tier One EB06 card images, 2026-12-10; Tier One ST37/ST38 full deck lists, 2026-12-13; Tier One EB06 card images and one official promo crop, 2026-12-16; Tier One EB06 card images and one official English promo crop, 2026-12-19; official English EB06 promo crops, 2026-12-22; official English EB06 promo crops, 2026-12-25; official English EB06 promo crops, 2026-12-28; official English EB06 promo crops, 2026-12-31; official English EB06 promo crops, 2027-01-01)
 window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
  {
   "id": "OP17-001",
@@ -6410,5 +6410,22 @@ window.CUSTOM_CARDS = (window.CUSTOM_CARDS || []).concat([
   "counter": 2000,
   "attr": "Special",
   "img": "eb06/EB06-057.webp"
+ },
+ {
+  "id": "EB06-038",
+  "name": "Tashigi",
+  "text": "[On Play] Add up to 1 DON!! card as rested from your DON!! deck. Then, if your Leader does not have the {Navy} type, trash 1 card from your hand.",
+  "set": "Extra Booster: EAST BLUE",
+  "setId": "EB-06",
+  "rarity": "R",
+  "color": "Purple",
+  "type": "Character",
+  "life": null,
+  "cost": 4,
+  "power": 5000,
+  "subs": "East Blue Navy",
+  "counter": 2000,
+  "attr": "Slash",
+  "img": "eb06/EB06-038.webp"
  }
 ]);
