@@ -221,5 +221,10 @@ window.CARD_NEWS = [
     id: "2026-12-31-eb06",
     title: "EB-06 reveals: Portgas.D.Ace, Gaimon, Perona",
     ids: ["EB06-005", "EB06-014", "EB06-057"]
+  },
+  {
+    id: "2027-01-01-eb06",
+    title: "EB-06 reveals: Tashigi",
+    ids: ["EB06-038"]
   }
 ];
